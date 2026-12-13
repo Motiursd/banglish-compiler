@@ -1,0 +1,12 @@
+// Factorial of N using jotokkhon loop and poro() input
+likho("Enter N for factorial: ");
+dhoro n = poro();
+dhoro fact = 1;
+dhoro i = 1;
+
+jotokkhon (i <= n) {
+    fact = fact * i;
+    i = i + 1;
+}
+
+likho("Factorial = ", fact);

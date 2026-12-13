@@ -1,12 +1,49 @@
 # Banglish Compiler
 
-A compiler for the Banglish programming language implemented in C++17.
+A complete 4-stage compiler and interpreter for **Banglish** written in **C++17**, featuring a hand-written Lexer, Recursive Descent Parser with AST, Semantic Analyzer with Symbol Table and scoping, AST Interpreter with runtime error handling, test suites, and a web playground UI.
+
+## Features & Language Specification
+
+- **Keywords:** `dhoro` (declare), `likho` (print), `poro` (input), `jodi` (if), `nahole` (else), `jotokkhon` (while), `kaj` (function), `ferot` (return)
+- **Data Types:** `int`, `float`, `string`
+- **Operators:**
+  - Arithmetic: `+`, `-`, `*`, `/`, `%`
+  - Comparison: `==`, `!=`, `<`, `<=`, `>`, `>=`
+  - Logical: `&&`, `||`, `!`
+- **Comments:** Single-line `//`
+- **Diagnostics:** Line and column reporting for Lexical, Syntax, Semantic, and Runtime errors without crashing.
 
 ## Project Structure
-- `src/lexer/` — Token definitions and Lexical Analyzer
-- `src/parser/` — AST definitions and Syntax Analyzer (in progress)
-- `src/semantic/` — Semantic Analyzer & Symbol Table (planned)
-- `src/interpreter/` — Execution engine / Interpreter (planned)
-- `docs/keywords.md` — Banglish keyword table and language notes
-- `tests/` — Valid and invalid test programs
-- `ui/` — User-facing application interface
+
+```text
+banglish-compiler/
+├── src/
+│   ├── lexer/
+│   │   ├── token.h
+│   │   └── lexer.h
+│   ├── parser/
+│   │   ├── ast.h
+│   │   └── parser.h
+│   ├── semantic/
+│   │   └── semantic.h
+│   ├── interpreter/
+│   │   └── interpreter.h
+│   └── main.cpp
+├── tests/
+│   ├── valid/
+│   │   ├── factorial.bng
+│   │   ├── fibonacci.bng
+│   │   ├── prime.bng
+│   │   ├── sum_n.bng
+│   │   └── func_call.bng
+│   └── invalid/
+│       ├── lex_error.bng
+│       ├── syntax_error.bng
+│       ├── semantic_undeclared.bng
+│       ├── semantic_args.bng
+│       └── runtime_div_zero.bng
+├── ui/
+│   ├── index.html
+│   └── server.py
+└── docs/
+    └── project_report.md

@@ -1,0 +1,3 @@
+dhoro a = 5
+jodi (a > 2) {
+    likho(a);

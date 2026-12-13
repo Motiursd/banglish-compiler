@@ -1,0 +1,3 @@
+dhoro x = 10 @;
+dhoro msg = "hello world;
+likho(x);

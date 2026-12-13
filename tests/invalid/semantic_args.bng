@@ -1,0 +1,6 @@
+kaj gunKor(a, b) {
+    ferot a * b;
+}
+
+dhoro res = gunKor(5);
+likho(res);

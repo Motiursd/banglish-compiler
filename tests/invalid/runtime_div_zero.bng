@@ -1,0 +1,4 @@
+dhoro a = 25;
+dhoro b = 0;
+dhoro ans = a / b;
+likho(ans);

@@ -1,0 +1,12 @@
+// Sum of first N natural numbers
+likho("Enter N: ");
+dhoro n = poro();
+dhoro i = 1;
+dhoro sum = 0;
+
+jotokkhon (i <= n) {
+    sum = sum + i;
+    i = i + 1;
+}
+
+likho("Sum = ", sum);

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banglish Compiler IDE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    header {
+      background: #1e293b;
+      padding: 14px 24px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    select, button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #334155;
+      color: #f8fafc;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.run-btn {
+      background: #0284c7;
+      border-color: #0284c7;
+      font-weight: 600;
+    }
+    button.run-btn:hover { background: #0369a1; }
+    button:hover { background: #475569; }
+    .container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      padding: 16px 24px;
+      min-height: calc(100vh - 64px);
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+    textarea {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0b1120;
+      color: #f1f5f9;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 14px;
+      padding: 12px;
+      resize: vertical;
+    }
+    #codeEditor { min-height: 360px; }
+    #inputBox { min-height: 90px; }
+    pre {
+      margin: 0;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 150px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .error-text { color: #f87171; }
+    .ok-text { color: #4ade80; }
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Banglish Compiler Playground</h1>
+    <div class="toolbar">
+      <select id="sampleSelect" onchange="loadSample()">
+        <option value="">-- Load Sample Program --</option>
+        <option value="factorial">Factorial (with poro input)</option>
+        <option value="fibonacci">Fibonacci Series</option>
+        <option value="prime">Prime Number Check</option>
+        <option value="sum_n">Sum of N Numbers</option>
+        <option value="func_call">User-Defined Function</option>
+        <option value="err_lex">Error Test: Lexical Error</option>
+        <option value="err_syntax">Error Test: Syntax Error</option>
+        <option value="err_semantic">Error Test: Semantic Error</option>
+        <option value="err_runtime">Error Test: Runtime Error (Div by 0)</option>
+      </select>
+      <input type="file" id="fileInput" accept=".bng,.txt" style="display:none" onchange="loadFile(event)" />
+      <button onclick="document.getElementById('fileInput').click()">Load File</button>
+      <button class="run-btn" onclick="runCode(false)">Run Code</button>
+      <button onclick="runCode(true)">Show Tokens</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="panel">
+      <div class="panel-title">Banglish Source Code</div>
+      <textarea id="codeEditor">kaj jogKor(a, b) {
+    ferot a + b;
+}
+
+dhoro x = 10;
+dhoro y = 25;
+likho("Sum = ", jogKor(x, y));</textarea>
+    </div>
+
+    <div class="right-col">
+      <div class="panel">
+        <div class="panel-title">Program Input (one value per line for poro())</div>
+        <textarea id="inputBox" placeholder="Example: 5"></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Output / Errors</div>
+        <pre id="outputConsole" class="ok-text">Ready to run Banglish code...</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLES = {
+      factorial: {
+        code: `likho("Enter N: ");\ndhoro n = poro();\ndhoro fact = 1;\ndhoro i = 1;\njotokkhon (i <= n) {\n    fact = fact * i;\n    i = i + 1;\n}\nlikho("Factorial = ", fact);`,
+        input: "5"
+      },
+      fibonacci: {
+        code: `likho("Enter count: ");\ndhoro n = poro();\ndhoro a = 0;\ndhoro b = 1;\ndhoro c = 0;\njotokkhon (c < n) {\n    likho(a);\n    dhoro nxt = a + b;\n    a = b;\n    b = nxt;\n    c = c + 1;\n}`,
+        input: "6"
+      },
+      prime: {
+        code: `likho("Enter number: ");\ndhoro num = poro();\njodi (num <= 1) {\n    likho("Not prime");\n} nahole {\n    dhoro d = 2;\n    dhoro isPrime = 1;\n    jotokkhon (d * d <= num) {\n        jodi (num % d == 0) {\n            isPrime = 0;\n        }\n        d = d + 1;\n    }\n    jodi (isPrime == 1) {\n        likho("Prime");\n    } nahole {\n        likho("Not prime");\n    }\n}`,
+        input: "17"
+      },
+      sum_n: {
+        code: `likho("Enter N: ");\ndhoro n = poro();\ndhoro i = 1;\ndhoro sum = 0;\njotokkhon (i <= n) {\n    sum = sum + i;\n    i = i + 1;\n}\nlikho("Sum = ", sum);`,
+        input: "10"
+      },
+      func_call: {
+        code: `kaj borgo(k) {\n    ferot k * k;\n}\ndhoro ans = borgo(7);\nlikho("Square of 7 = ", ans);`,
+        input: ""
+      },
+      err_lex: {
+        code: `dhoro x = 5 $;\ndhoro s = "unterminated\nlikho(x);`,
+        input: ""
+      },
+      err_syntax: {
+        code: `dhoro x = 5\njodi (x > 2) {\n    likho(x);\n`,
+        input: ""
+      },
+      err_semantic: {
+        code: `dhoro x = 5;\nlikho(x + unknownVar);`,
+        input: ""
+      },
+      err_runtime: {
+        code: `dhoro a = 10;\ndhoro b = 0;\nlikho(a / b);`,
+        input: ""
+      }
+    };
+
+    function loadSample() {
+      const key = document.getElementById("sampleSelect").value;
+      if (!key || !SAMPLES[key]) return;
+      document.getElementById("codeEditor").value = SAMPLES[key].code;
+      document.getElementById("inputBox").value = SAMPLES[key].input;
+    }
+
+    function loadFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("codeEditor").value = reader.result;
+      };
+      reader.readAsText(file);
+    }
+
+    async function runCode(showTokens) {
+      const code = document.getElementById("codeEditor").value;
+      const input = document.getElementById("inputBox").value;
+      const outEl = document.getElementById("outputConsole");
+      outEl.className = "ok-text";
+      outEl.textContent = "Running...";
+
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, input, showTokens })
+        });
+        const data = await res.json();
+        const text = data.output || "(No output)";
+        const isErr = /error/i.test(text);
+        outEl.className = isErr ? "error-text" : "ok-text";
+        outEl.textContent = text;
+      } catch (err) {
+        outEl.className = "error-text";
+        outEl.textContent = "Failed to connect to local server: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

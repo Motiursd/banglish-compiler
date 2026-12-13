@@ -1,0 +1,2 @@
+dhoro x = 10;
+likho(y + x);

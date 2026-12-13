@@ -1,0 +1,14 @@
+// First N Fibonacci numbers
+likho("Enter number of terms: ");
+dhoro n = poro();
+dhoro a = 0;
+dhoro b = 1;
+dhoro count = 0;
+
+jotokkhon (count < n) {
+    likho(a);
+    dhoro nextVal = a + b;
+    a = b;
+    b = nextVal;
+    count = count + 1;
+}

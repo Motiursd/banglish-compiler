@@ -1,0 +1,23 @@
+// Prime number check
+likho("Enter a number: ");
+dhoro num = poro();
+
+jodi (num <= 1) {
+    likho("Not prime");
+} nahole {
+    dhoro d = 2;
+    dhoro isPrime = 1;
+
+    jotokkhon (d * d <= num) {
+        jodi (num % d == 0) {
+            isPrime = 0;
+        }
+        d = d + 1;
+    }
+
+    jodi (isPrime == 1) {
+        likho("Prime");
+    } nahole {
+        likho("Not prime");
+    }
+}

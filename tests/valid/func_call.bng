@@ -1,0 +1,16 @@
+// User-defined function with parameters and return value
+kaj jogKor(a, b) {
+    ferot a + b;
+}
+
+kaj maxVal(x, y) {
+    jodi (x > y) {
+        ferot x;
+    } nahole {
+        ferot y;
+    }
+}
+
+dhoro total = jogKor(12, 8);
+dhoro bigger = maxVal(total, 15);
+likho("Total: ", total, ", Max: ", bigger);
