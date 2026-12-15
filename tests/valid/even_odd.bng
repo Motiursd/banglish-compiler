@@ -1,0 +1,9 @@
+// Check whether a number is even or odd using poro() and modulo (%)
+likho("Enter a number: ");
+dhoro num = poro();
+
+jodi (num % 2 == 0) {
+    likho(num, " is Even");
+} nahole {
+    likho(num, " is Odd");
+}
